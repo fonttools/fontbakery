@@ -2684,6 +2684,19 @@ def test_check_repo_zip_files(check, tmp_path):
 
 
 @check_id("googlefonts/vertical_metrics")
+def test_hhea_minimum_for_fractional_threshold(check):
+    font = TEST_FILE("akshar/Akshar[wght].ttf")
+    ttFont = TTFont(font)
+    ttFont["head"].unitsPerEm = 22
+    ttFont["hhea"].ascent = 22
+    ttFont["hhea"].descent = -4
+    ttFont["hhea"].lineGap = 0
+    result = check(MockFont(file=font, listed_on_gfonts_api=False, ttFont=ttFont))
+    message = assert_results_contain(result, FAIL, "bad-hhea-range")
+    assert "is 26 when it should be at least 27" in message
+
+
+@check_id("googlefonts/vertical_metrics")
 def test_check_vertical_metrics(check, requests_mock):
     requests_mock.get(
         "https://fonts.google.com/metadata/fonts",
