@@ -4,6 +4,9 @@ A more detailed list of changes is available in the corresponding milestones for
 ## Upcoming release v1.1.1 (2025-Oct-?)
 
 ### Changes to existing checks
+#### On the Google Fonts profile
+  - **[googlefonts/vertical_metrics]**: Report the smallest whole number of font units that meets the 120% minimum.
+
 #### On the OpenType profile
   - **[opentype/monospace]**: Ensure check works with monospace OTF fonts (PR #5051)
 
